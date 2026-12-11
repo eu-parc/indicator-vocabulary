@@ -3,6 +3,12 @@
 This repository implements a staged workflow for publishing PEH indicators as
 I-ADOPT Variable nanopublications.
 
+## The vocabulary as RDF
+
+The whole Indicator Vocabulary is available as one Turtle file: <https://eu-parc.github.io/indicator-vocabulary/vocabulary.ttl>. It holds the vocabulary's metadata (description, licence, publisher, repository, keywords, preferred prefix and namespace) and every approved term as Nanodash shows it, each as stated in its current nanopublication. Until the first indicators are approved, it holds only the metadata; the vocabulary browser is built once there are published terms.
+
+The `pages.yaml` workflow builds it from the nanopub network with [`scripts/export_vocabulary_rdf.py`](scripts/export_vocabulary_rdf.py), on every push to `main` and weekly, and publishes it with the GitHub Pages site. To build it locally: `uv run --no-project --with rdflib python scripts/export_vocabulary_rdf.py indicator --output vocabulary.ttl`.
+
 ## Proposing a New Indicator
 
 Add one or more `*.yaml` files to `dropbox/`. A minimal file looks like this:
